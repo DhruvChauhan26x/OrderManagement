@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ordermanagement-backend
+    runtime: docker
+    dockerContext: backend
+    dockerfilePath: backend/Dockerfile
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ordermanagement-db
+          property: connectionString
+
+databases:
+  - name: ordermanagement-db
+    plan: free
